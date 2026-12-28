@@ -1,0 +1,22 @@
+name: Commit APK
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: read
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52296627018 -n FindTheBoy-APK -D /tmp/apk
+          ls -l /tmp/apk
+          cp /tmp/apk/*.apk FindTheBoy.apk
+          rm .github/workflows/commit-apk.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add FindTheBoy.apk .github/workflows/commit-apk.yml
+          git commit -m "Add v8.6 APK"
+          git push
