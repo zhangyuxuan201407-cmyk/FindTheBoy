@@ -1,0 +1,16 @@
+name: Rename v85 zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f FindTheBoy_Android_Project-v85.zip FindTheBoy_Android_Project.zip
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "v8.5 replace Android project zip"
+          git push
