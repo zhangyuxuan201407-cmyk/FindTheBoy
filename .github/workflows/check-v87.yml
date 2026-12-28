@@ -1,0 +1,16 @@
+name: Check v87
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/check-v87.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=http://sg-sgp08.altare.global:39520
+          echo VERSION; curl -s -m 15 -w ' CODE:%{http_code}\n' $B/api/version || true
+          echo OLDPOST; curl -s -m 15 -w ' CODE:%{http_code}\n' -H 'Content-Type: application/json' -d '{"ver":"8.6"}' $B/api/version || true
+          echo OLDLOGIN; curl -s -m 15 -w ' CODE:%{http_code}\n' -H 'Content-Type: application/json' -d '{"ver":"8.6","name":"__check__","password":"x"}' $B/api/login || true
+          echo ROOT87; curl -s -m 15 $B/ | grep -c '8.7' || true
+          echo APK; curl -s -m 15 -I $B/FindTheBoy.apk || true
