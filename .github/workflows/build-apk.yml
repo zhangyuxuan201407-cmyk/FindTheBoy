@@ -4,9 +4,12 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths:
+      - 'FindTheBoy_Android_Project-v87.zip'
+      - 'FindTheBoy_Android_Project.zip'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -23,7 +26,7 @@ jobs:
 
       - name: Unzip game project
         run: |
-          unzip -q FindTheBoy_Android_Project.zip -d project
+          if [ -f FindTheBoy_Android_Project-v87.zip ]; then unzip -q FindTheBoy_Android_Project-v87.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
           cd project/FindTheBoyAndroid
           echo "PROJECT_DIR=$PWD" >> $GITHUB_ENV
 
@@ -31,6 +34,16 @@ jobs:
         run: |
           cd "$PROJECT_DIR"
           gradle assembleDebug
+
+      - name: Commit APK to repo root
+        run: |
+          cp project/FindTheBoyAndroid/app/build/outputs/apk/debug/app-debug.apk FindTheBoy.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f FindTheBoy_Android_Project-v87.zip ]; then git mv -f FindTheBoy_Android_Project-v87.zip FindTheBoy_Android_Project.zip; fi
+          git add FindTheBoy.apk FindTheBoy_Android_Project.zip
+          git diff --cached --quiet || git commit -m "[skip ci] v8.7 APK"
+          git push origin HEAD:main
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
