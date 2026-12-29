@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'FindTheBoy_Android_Project-v88.zip'
+      - 'FindTheBoy_Android_Project-v89.zip'
       - 'FindTheBoy_Android_Project.zip'
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
 
       - name: Unzip game project
         run: |
-          if [ -f FindTheBoy_Android_Project-v88.zip ]; then unzip -q FindTheBoy_Android_Project-v88.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
+          if [ -f FindTheBoy_Android_Project-v89.zip ]; then unzip -q FindTheBoy_Android_Project-v89.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
           cd project/FindTheBoyAndroid
           echo "PROJECT_DIR=$PWD" >> $GITHUB_ENV
 
@@ -40,9 +40,9 @@ jobs:
           cp project/FindTheBoyAndroid/app/build/outputs/apk/debug/app-debug.apk FindTheBoy.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f FindTheBoy_Android_Project-v88.zip ]; then git mv -f FindTheBoy_Android_Project-v88.zip FindTheBoy_Android_Project.zip; fi
+          if [ -f FindTheBoy_Android_Project-v89.zip ]; then git mv -f FindTheBoy_Android_Project-v89.zip FindTheBoy_Android_Project.zip; fi
           git add FindTheBoy.apk FindTheBoy_Android_Project.zip
-          git diff --cached --quiet || git commit -m "[skip ci] v8.8 APK"
+          git diff --cached --quiet || git commit -m "[skip ci] v8.9 APK"
           git push origin HEAD:main
 
       - name: Upload APK
