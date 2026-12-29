@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>寻找小男孩后台</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#101613;color:#eef3ee;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:16px 14px 90px}
+  h1{font-size:22px;margin:4px 0 2px}
+  .sub{color:#9db3a4;font-size:13px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .dot{width:11px;height:11px;border-radius:50%;background:#e05252;flex:none}
+  .dot.on{background:#35d07f}
+  .dot.wait{background:#e0b46a}
+  button{border:0;border-radius:12px;padding:11px 16px;font-size:15px;background:#26332a;color:#eef3ee;cursor:pointer}
+  button:active{opacity:.75}
+  button.primary{background:#2e7d4f;color:#fff;font-weight:700}
+  button.danger{color:#ff7b72}
+  input{border:1px solid #33453a;border-radius:12px;background:#18211b;color:#eef3ee;padding:12px;font-size:16px;width:100%}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+  .stat{background:#1a241d;border-radius:16px;padding:14px 6px;text-align:center}
+  .stat b{font-size:30px;display:block}
+  .stat span{color:#9db3a4;font-size:13px}
+  .green{color:#35d07f}
+  h2{font-size:18px;margin:20px 0 10px}
+  .card{background:#1a241d;border-radius:16px;padding:14px;margin:10px 0}
+  .card .uid{font-size:19px;font-weight:800}
+  .tag{display:inline-block;border-radius:999px;background:#26332a;color:#b9cdbd;font-size:12px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+  .tag.on{color:#35d07f}
+  .mono{color:#8fa596;font-size:13px;word-break:break-all}
+  .kv{color:#c4d4c7;font-size:14px;margin:5px 0}
+  .btns{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+  #toast{position:fixed;left:14px;right:14px;bottom:16px;border-radius:14px;padding:14px 16px;font-size:15px;display:none;z-index:50}
+  #toast.ok{background:#1f6b43;color:#fff}
+  #toast.err{background:#b23a3a;color:#fff}
+  #modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+  #modal .box{background:#1d2820;border-radius:18px;padding:20px;width:100%;max-width:380px}
+  #modal h3{margin:0 0 10px;font-size:18px}
+  #modal p{color:#c4d4c7;font-size:14px;line-height:1.55}
+  #modal .err{color:#ff8a80;min-height:20px}
+  .hidden{display:none!important}
+  #pairCode{font-size:26px;letter-spacing:8px;text-align:center;font-weight:800}
+</style>
+</head>
+<body>
+<h1>寻找小男孩后台</h1>
+<div class="row" style="margin-top:8px">
+  <span class="dot" id="dot"></span>
+  <span id="connText">未连接</span>
+  <span class="sub">每 2 秒自动刷新，断线自动重连</span>
+  <button id="refreshBtn" style="margin-left:auto">立即刷新</button>
+</div>
+<div class="sub" id="updateText" style="margin-top:6px"></div>
+
+<div id="pairBox" class="card hidden">
+  <div class="uid">配对连接</div>
+  <p class="kv">在 Muse 的「寻找小男孩后台管理」空间里点「生成软件配对码」，把 6 位码输进来。只需配对一次，之后打开软件自动连接。</p>
+  <input id="pairCode" inputmode="numeric" maxlength="6" placeholder="6 位配对码">
+  <div class="btns"><button class="primary" id="pairBtn" style="flex:1">配对连接</button></div>
+</div>
+
+<div id="mainBox" class="hidden">
+  <div class="stats">
+    <div class="stat"><b class="green" id="stOnline">0</b><span>当前在线</span></div>
+    <div class="stat"><b id="stPlayers">0</b><span>总玩家</span></div>
+    <div class="stat"><b id="stAccounts">0</b><span>账号数</span></div>
+  </div>
+  <h2 id="onlineTitle">在线玩家（0）</h2>
+  <div id="onlineList" class="sub">现在没有人在线。</div>
+  <div class="row" style="margin-top:20px">
+    <h2 id="playersTitle" style="margin:0">全部玩家（0）</h2>
+    <input id="search" placeholder="搜 UID / 设备" style="flex:1;min-width:140px">
+  </div>
+  <div id="playerList"></div>
+  <h2 id="accountsTitle">账号（0）</h2>
+  <div id="accountList"></div>
+</div>
+
+<div id="modal"><div class="box">
+  <h3 id="mTitle"></h3>
+  <p id="mText"></p>
+  <input id="mInput" class="hidden" inputmode="numeric">
+  <p class="err" id="mErr"></p>
+  <div class="btns">
+    <button id="mCancel" style="flex:1">取消</button>
+    <button id="mOk" class="primary" style="flex:1">确定</button>
+  </div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const API = location.hostname.includes('appassets') ? 'http://sg-sgp08.altare.global:39520' : '';
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('adminToken') || '';
+let players = [], accounts = [], onlineIds = [];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg, ok){
+  const t = $('toast'); t.textContent = msg; t.className = ok ? 'ok' : 'err';
+  t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(()=>t.style.display='none', 3600);
+}
+async function api(path, opts){
+  opts = opts || {};
+  let lastErr = null;
+  for(let attempt = 0; attempt < 3; attempt++){
+    const ctl = new AbortController();
+    const timer = setTimeout(()=>ctl.abort(), 4000);
+    try{
+      const r = await fetch(API + path, {
+        method: opts.method || 'GET',
+        headers: Object.assign({'Content-Type':'application/json'},
+          token ? {'X-Admin-Token': token} : {}),
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        signal: ctl.signal, cache: 'no-store'
+      });
+      clearTimeout(timer);
+      let j = {};
+      try{ j = await r.json(); }catch(e){}
+      if(!r.ok) throw new Error(j.error || ('服务器返回 ' + r.status));
+      return j;
+    }catch(e){
+      clearTimeout(timer);
+      lastErr = e;
+      // Server answered with an error message: do not retry.
+      if(e && e.message && !/abort|fetch|network|load failed/i.test(e.message)) throw e;
+      await new Promise(res=>setTimeout(res, 400 * (attempt + 1)));
+    }
+  }
+  throw new Error('连接游戏服务器失败（' + (lastErr && lastErr.message || '网络异常') + '）');
+}
+function fmtTime(ms){
+  if(!ms) return '未知';
+  const d = new Date(ms), now = Date.now();
+  const mins = Math.floor((now - ms) / 60000);
+  const rel = mins < 1 ? '刚刚' : mins < 60 ? mins + ' 分钟前'
+    : mins < 1440 ? Math.floor(mins/60) + ' 小时前' : Math.floor(mins/1440) + ' 天前';
+  return rel + '（' + d.toLocaleString('zh-CN', {hour12:false}) + '）';
+}
+function render(){
+  $('stOnline').textContent = onlineIds.length;
+  $('stPlayers').textContent = players.length;
+  $('stAccounts').textContent = accounts.length;
+  $('onlineTitle').textContent = '在线玩家（' + onlineIds.length + '）';
+  $('onlineList').innerHTML = onlineIds.length
+    ? onlineIds.map(id => '<div class="card"><span class="uid">UID ' + id + '</span><span class="tag on">在线</span></div>').join('')
+    : '现在没有人在线。';
+  $('playersTitle').textContent = '全部玩家（' + players.length + '）';
+  const q = $('search').value.trim().toLowerCase();
+  const list = players.filter(p => !q || String(p.id).includes(q)
+    || (p.device || '').toLowerCase().includes(q)
+    || (p.uidText || '').toLowerCase().includes(q));
+  $('playerList').innerHTML = list.length ? list.map(p => {
+    const d = p.data || {};
+    const pos = (typeof d.x === 'number' && typeof d.z === 'number')
+      ? 'x=' + d.x.toFixed(1) + '，z=' + d.z.toFixed(1) : '无存档';
+    const boy = '不保存（退出后重置回卧室）';
+    return '<div class="card">'
+      + '<span class="uid">UID ' + p.id + '</span>'
+      + '<span class="tag' + (p.online ? ' on' : '') + '">' + (p.online ? '在线' : '离线') + '</span>'
+      + ' <span class="mono">' + esc(p.uidText || '') + '</span>'
+      + '<div class="kv">版本：' + (p.version ? 'v' + esc(p.version) : '未知（旧版本未上报）') + '</div>'
+      + '<div class="kv">设备：' + esc(p.device || '') + '</div>'
+      + '<div class="kv">最后更新：' + fmtTime(p.updated_at) + '</div>'
+      + (p.online && p.last_seen_ago_ms != null
+          ? '<div class="kv">心跳：' + Math.max(0, Math.round(p.last_seen_ago_ms / 1000)) + ' 秒前</div>' : '')
+      + '<div class="kv">云存档位置：' + pos + '</div>'
+      + '<div class="kv">小男孩：' + boy + '</div>'
+      + '<div class="btns">'
+      + '<button onclick="askSetId(' + p.id + ')">改ID</button>'
+      + '<button onclick="askReset(' + p.id + ')">重置存档</button>'
+      + '<button class="danger" onclick="askDelete(' + p.id + ')">删除玩家</button>'
+      + '</div></div>';
+  }).join('') : '<div class="sub" style="margin-top:10px">没有符合的玩家。</div>';
+  $('accountsTitle').textContent = '账号（' + accounts.length + '）';
+  $('accountList').innerHTML = accounts.length ? accounts.map(a =>
+    '<div class="card"><span class="uid" style="font-size:16px">' + esc(a.username) + '</span>'
+    + '<div class="kv">玩家 UID ' + a.player_id + ' · 注册于 ' + fmtTime(a.created_at) + '</div></div>'
+  ).join('') : '<div class="sub">暂无账号。</div>';
+}
+let refreshing = false, failCount = 0;
+async function refresh(){
+  if(refreshing) return true;
+  if(!token){
+    $('pairBox').classList.remove('hidden');
+    $('mainBox').classList.add('hidden');
+    $('connText').textContent = '未配对';
+    $('dot').className = 'dot';
+    return true;
+  }
+  refreshing = true;
+  if(failCount > 0){ $('dot').className = 'dot wait';
+    $('connText').textContent = '重连中…（第 ' + (failCount + 1) + ' 次）'; }
+  try{
+    const j = await api('/api/admin/overview');
+    players = j.players || []; accounts = j.accounts || []; onlineIds = j.online || [];
+    $('pairBox').classList.add('hidden');
+    $('mainBox').classList.remove('hidden');
+    $('dot').className = 'dot on';
+    $('connText').textContent = '已连接游戏服务器'
+      + (j.latest ? '（游戏 v' + j.latest + '）' : '');
+    $('updateText').textContent = '最后更新：' + new Date().toLocaleTimeString('zh-CN', {hour12:false})
+      + ' · 服务器时间：' + new Date(j.server_time).toLocaleTimeString('zh-CN', {hour12:false});
+    failCount = 0;
+    render();
+    return true;
+  }catch(e){
+    failCount++;
+    $('dot').className = 'dot';
+    if(/管理员验证失败/.test(e.message)){
+      token = ''; localStorage.removeItem('adminToken');
+      failCount = 0;
+      toast('配对已失效，请重新配对。', false);
+      refreshing = false;
+      refresh();
+      return true;
+    }
+    const wait = Math.min(1000 * Math.pow(2, failCount - 1), 8000);
+    $('connText').textContent = '连接失败，' + Math.round(wait / 1000)
+      + ' 秒后自动重连（已失败 ' + failCount + ' 次）';
+    return false;
+  }finally{
+    refreshing = false;
+  }
+}
+let modalOk = null;
+function showModal(title, text, inputValue, okText, onOk){
+  $('mTitle').textContent = title;
+  $('mText').textContent = text;
+  $('mErr').textContent = '';
+  const inp = $('mInput');
+  if(inputValue === null){ inp.classList.add('hidden'); }
+  else { inp.classList.remove('hidden'); inp.value = inputValue; }
+  $('mOk').textContent = okText || '确定';
+  $('modal').style.display = 'flex';
+  modalOk = onOk;
+  if(inputValue !== null) setTimeout(()=>{ inp.focus(); inp.select(); }, 50);
+}
+function hideModal(){ $('modal').style.display = 'none'; modalOk = null; }
+$('mCancel').onclick = hideModal;
+$('mOk').onclick = async () => {
+  if(!modalOk) return hideModal();
+  $('mOk').disabled = true;
+  try{ await modalOk($('mInput').value); hideModal(); }
+  catch(e){ $('mErr').textContent = e.message; }
+  $('mOk').disabled = false;
+};
+function askSetId(id){
+  showModal('改玩家 ID', '把 UID ' + id + ' 改成新 ID。存档跟着走不丢，该玩家重新进入游戏后新 ID 生效。',
+    String(id), '改ID', async v => {
+      const n = Number(v.trim());
+      if(!/^\d+$/.test(v.trim()) || n < 1 || n > 99999999)
+        throw new Error('新 ID 必须是 1 到 99999999 的整数');
+      const j = await api('/api/admin/player/setid', {method:'POST', body:{id:id, newId:n}});
+      toast('已改为 UID ' + j.id, true);
+      refresh();
+    });
+}
+function askReset(id){
+  showModal('重置存档', '确定要清空 UID ' + id + ' 的云存档吗？保存的位置会没（小男孩本来就不保存，退出就重置）。',
+    null, '重置', async () => {
+      await api('/api/admin/player/reset', {method:'POST', body:{id:id}});
+      toast('UID ' + id + ' 存档已重置', true);
+      refresh();
+    });
+}
+function askDelete(id){
+  showModal('删除玩家', '确定要删除 UID ' + id + ' 吗？存档和关联账号一起删，删了恢复不了。',
+    null, '删除', async () => {
+      await api('/api/admin/player/delete', {method:'POST', body:{id:id}});
+      toast('UID ' + id + ' 已删除', true);
+      refresh();
+    });
+}
+$('pairBtn').onclick = async () => {
+  const code = $('pairCode').value.trim();
+  if(!/^\d{6}$/.test(code)) return toast('请输入 6 位配对码', false);
+  $('pairBtn').disabled = true;
+  try{
+    const j = await api('/api/admin/pair', {method:'POST', body:{code:code}});
+    token = j.token;
+    localStorage.setItem('adminToken', token);
+    toast('配对成功，已连接后台', true);
+    refresh();
+  }catch(e){ toast(e.message, false); }
+  $('pairBtn').disabled = false;
+};
+$('refreshBtn').onclick = refresh;
+$('search').oninput = render;
+async function refreshLoop(){
+  const ok = await refresh();
+  const wait = ok ? 2000 : Math.min(1000 * Math.pow(2, failCount - 1), 8000);
+  setTimeout(refreshLoop, wait);
+}
+refreshLoop();
+window.addEventListener('online', () => { failCount = 0; refresh(); });
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible') refresh();
+});
+</script>
+</body>
+</html>
