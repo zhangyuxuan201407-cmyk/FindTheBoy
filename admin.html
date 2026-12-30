@@ -90,7 +90,9 @@
 <div id="toast"></div>
 
 <script>
-const API = location.hostname.includes('appassets') ? 'http://sg-sgp08.altare.global:39520' : '';
+const API_BASES = location.hostname.includes('appassets') || location.hostname.includes('muse')
+  ? ['https://typing-jaguar-shannon-verde.trycloudflare.com','http://sg-sgp08.altare.global:39520'] : [''];
+let API = API_BASES[0];
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('adminToken') || '';
 let players = [], accounts = [], onlineIds = [];
@@ -125,6 +127,7 @@ async function api(path, opts){
       lastErr = e;
       // Server answered with an error message: do not retry.
       if(e && e.message && !/abort|fetch|network|load failed/i.test(e.message)) throw e;
+      API = API_BASES[(attempt+1)%API_BASES.length];
       await new Promise(res=>setTimeout(res, 400 * (attempt + 1)));
     }
   }
