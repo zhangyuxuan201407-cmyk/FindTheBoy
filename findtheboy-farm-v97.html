@@ -53205,7 +53205,7 @@ const ground=box(0,-.3,0,190,.6,190,grassM);ground.castShadow=false;
  for(let i=0;i<160;i++){const a=Math.random()*Math.PI*2,r=78+Math.random()*260;
   const x=Math.cos(a)*r,z=Math.sin(a)*r;
   const p=mesh(new THREE.CircleGeometry(3+Math.random()*7,14),
-   M([0x6cb854,0x549e42,0x7cc464,0x8fd06a][i%4]),x,.02,z);
+   M([0x6cb854,0x549e42,0x7cc464,0x8fd06a][i%4]),x,.06,z);
   p.rotation.x=-Math.PI/2;p.castShadow=false;}
  for(let i=0;i<120;i++){const a=Math.random()*Math.PI*2,r=74+Math.random()*180;
   sph(Math.cos(a)*r,.25,Math.sin(a)*r,.22,M([0xff8fb3,0xffd94d,0xffffff,0xe84a4a][i%4]),scene,1,.7,1);}
@@ -53226,11 +53226,11 @@ for(let i=0;i<46;i++){
  }
  if(!ok)continue;
  grassPatches.push([x,z,r]);
- const p=mesh(new THREE.CircleGeometry(r,18),Math.random()<.5?grass2M:M(0x5da848),x,.025,z);
+ const p=mesh(new THREE.CircleGeometry(r,18),Math.random()<.5?grass2M:M(0x5da848),x,.07,z);
  p.rotation.x=-Math.PI/2;p.castShadow=false;}
 // single-piece dirt paths (no overlapping slabs)
 const mainPath=box(0,.05,6,3.4,.1,110,pathM);mainPath.castShadow=false;
-const crossPath=box(0,.03,7,110,.06,2.8,pathM);crossPath.castShadow=false;
+const crossPath=box(0,.09,7,110,.06,2.8,pathM);crossPath.castShadow=false;
 for(let i=0;i<130;i++){const x=(Math.random()-.5)*90,z=(Math.random()-.5)*90;
  if(Math.abs(x)<3&&z>-14&&z<27)continue;
  const c=[0xffffff,0xffd94d,0xff8fb3,0xb18cff,0xff7a59][i%5];
@@ -53239,7 +53239,7 @@ for(let i=0;i<90;i++){const x=(Math.random()-.5)*95,z=(Math.random()-.5)*95;
  cone(x,.28,z,.16,.55,Math.random()<.5?leafM:leaf2M);}
 const houseBoxes=[ // x,z,rotation,scale: every house + barn is solid
  [0,-11,0,1.12],[-17,-8,.28,1],[17,-9,-.24,1.02],[-17,14,-.2,.95],
- [17,14,.22,.98],[-27,-20,.5,.9],[27,-21,-.45,.92],[-11,-15,.18,1.02],[11,-11,0,1]];
+ [17,14,.22,.98],[-27,-20,.5,.9],[27,-21,-.45,.92],[-11,-15,.18,1,3.5,2.8],[8.6,-11,0,1]];
 window.__trees=[];window.__pumpkins=[];
 function tree(x,z,s=1,pine=false){
  /* never overlap buildings: skip trees inside any house footprint */
@@ -53313,7 +53313,7 @@ house(17,-9,creamM,roof2M,-.24,1.02);
 house(-17,14,M(0xf7ecd2),roofM,-.2,.95);
 house(17,14,whiteM,roof2M,.22,.98);
 house(-27,-20,whiteM,roof2M,.5,.9);house(27,-21,creamM,roofM,-.45,.92);
-house(11,-11,M(0xd9ecff),M(0xe84a4a),0,1,true); /* protagonist's house, next to boy's house */
+house(8.6,-11,M(0xd9ecff),M(0xe84a4a),0,1,true); /* protagonist's house, next to boy's house */
 // fence + garden around the blue house
 window.__fences=[];
 function fenceRun(x1,z1,x2,z2){
@@ -53701,13 +53701,13 @@ const talkFn=()=>{found=true;boyOut=true;
  $('status').textContent='任务完成：找到小男孩并邀请他出来玩！';save();};
 $('talk').onclick=talkFn;$('talk').addEventListener('touchend',e=>{e.preventDefault();talkFn();},{passive:false});
 $('enter').onclick=()=>{if(indoors)return;indoors=true;room.visible=true;
- ownHome=Math.abs(player.position.x-11)<2.4;room.visible=!ownHome;ownRoom.visible=ownHome;if(ownHome)boy.visible=false;scene.background=new THREE.Color(0x141a22);scene.fog=new THREE.Fog(0x141a22,18,42);
+ ownHome=Math.abs(player.position.x-8.6)<2.4;room.visible=!ownHome;ownRoom.visible=ownHome;if(ownHome)boy.visible=false;scene.background=new THREE.Color(0x141a22);scene.fog=new THREE.Fog(0x141a22,18,42);
  player.position.set(500,0,(ownHome?560:500)+3.4);player.rotation.y=Math.PI;
  if(!ownHome)ensureBoyHome();
  $('enter').classList.add('hidden');$('exit').classList.remove('hidden');
  $('hint').textContent=ownHome?'你回到自己家了！上帝视角，点“离开房子”出去。':'你进入了卧室！现在是天上往下看的上帝视角，走近小男孩，点“和小男孩说话”。';};
 $('exit').onclick=()=>{indoors=false;room.visible=false;ownRoom.visible=false;boy.visible=true;scene.background=new THREE.Color(0xa8dcf5);scene.fog=null;
- player.position.set(ownHome?11:0,0,-4.2);player.rotation.y=0;
+ player.position.set(ownHome?8.6:0,0,-4.2);player.rotation.y=0;
  $('exit').classList.add('hidden');$('talk').classList.add('hidden');$('sleep').classList.add('hidden');player.rotation.set(0,0,0);
  if(boyOut&&!ownHome){scene.add(boy);boy.position.set(1.2,0,-4.2);
   $('hint').textContent='小男孩跟你出来玩啦！带他在农场里逛逛吧。';}
@@ -53729,6 +53729,7 @@ const ownRoom=new THREE.Group();ownRoom.position.set(500,0,560);scene.add(ownRoo
  box(-3,.45,-2.6,3.4,.7,2.1,woodM,ownRoom);box(-4.6,1.05,-2.6,.28,1.9,2.1,darkWoodM,ownRoom);
  box(-3,.92,-2.6,3.3,.3,2,whiteM,ownRoom);box(-2.55,.98,-2.6,2.3,.34,2.05,M(0x3f6fb4),ownRoom);
  box(-4.05,1.12,-2.6,.85,.28,1.3,whiteM,ownRoom);
+ box(-1.35,.75,-2.6,.22,1.5,2.1,darkWoodM,ownRoom);[[-4.6,-3.55],[-4.6,-1.65],[-1.35,-3.55],[-1.35,-1.65]].forEach(p=>cyl(p[0],.8,p[1],.09,.09,1.6,darkWoodM,ownRoom));
  box(3.4,.95,-3.6,2.4,.16,1.1,woodM,ownRoom);
  [[2.35,-4.05],[4.45,-4.05],[2.35,-3.15],[4.45,-3.15]].forEach(p=>box(p[0],.45,p[1],.14,.9,.14,darkWoodM,ownRoom));
  box(4.55,1.5,.8,1,3,2,woodM,ownRoom);
@@ -53773,7 +53774,8 @@ function refreshUidBadge(){
 function dropRemote(uid){const k=remotes.get(uid);
  if(k){scene.remove(k);remotes.delete(uid);refreshUidBadge();}}
 function applyRemote(uid,x,z,ry,name){
- const kid=spawnRemote(uid,name);
+ const kid=spawnRemote(uid,name);kid.visible=true;
+ if(kid.userData.tx===undefined){kid.position.set(x,0,z);kid.rotation.y=ry;}
  kid.userData.tx=x;kid.userData.tz=z;kid.userData.try_=ry;}
 function claimUid(start){
  return new Promise(resolve=>{
@@ -53865,7 +53867,7 @@ function setPlayEnabled(on){
 let API_BASE=location.hostname.includes('appassets')?'https://typing-jaguar-shannon-verde.trycloudflare.com':'';
 const API_BASES=location.hostname.includes('appassets')?['https://typing-jaguar-shannon-verde.trycloudflare.com','http://sg-sgp08.altare.global:39520']:[''];
 const GAME_VER='9.7';
-const UPDATE_CODE='FTB-9.7-1850DD94'; // per-version pass code, rotated every release
+const UPDATE_CODE='FTB-9.7-C4F75BB5'; // per-version pass code, rotated every release
 let serverOnline=[];
 let __updateShown=false;
 function showUpdatePanel(minVer,apk){
@@ -54100,7 +54102,7 @@ document.addEventListener('visibilitychange',()=>{
 $('btnHost').onpointerdown=e=>{e.preventDefault();
  if(myUid===null){netStatus('UID 还在分配，等一下再点。');return;}
  startGame('host');};
-$('btnJoin').onpointerdown=e=>{e.preventDefault();
+let __joining=false;const __joinFn=e=>{e.preventDefault();if(__joining)return;__joining=true;setTimeout(()=>__joining=false,9000);
  const target=parseInt(($('joinUid').value||'').replace(/[^0-9]/g,''),10);
  if(!target||target<1){netStatus('先输入对方的 UID（数字）。');return;}
  if(target===myUid){netStatus('这是你自己的 UID，输对方的。');return;}
@@ -54133,6 +54135,7 @@ $('btnJoin').onpointerdown=e=>{e.preventDefault();
  conn.on('error',()=>{if(!opened)netStatus('连不上 UID '+target+'，对方可能没开联机世界。');});
  setTimeout(()=>{if(!opened)netStatus('连不上 UID '+target+'，对方可能没开联机世界。');},8000);
 };
+$('btnJoin').onpointerdown=__joinFn;$('btnJoin').onclick=__joinFn;
 // position sync ~10x/sec
 setInterval(()=>{
  if(netMode==='host'){
@@ -54170,7 +54173,7 @@ const roundObstacles=[[-16.5,-16,1.4],[12,-16,1.65]]; // silo/windmill (pond rem
 function collideHouses(pos,jumpOver=false,pad=0){
  const pr=.55+pad;
  for(const h of houseBoxes){
-  const hw=3.2*h[3]+pr,hd=2.7*h[3]+pr; /* collider matches visible walls, no phantom model */
+  const hw=(h[4]||3.2*h[3])+pr,hd=(h[5]||2.7*h[3])+pr; /* collider matches visible walls, no phantom model */
   const dx=pos.x-h[0],dz=pos.z-h[1];
   const c=Math.cos(-h[2]),sn=Math.sin(-h[2]);
   let lx=dx*c-dz*sn,lz=dx*sn+dz*c;
@@ -54188,6 +54191,12 @@ function collideHouses(pos,jumpOver=false,pad=0){
  for(const o of (jumpOver?[]:(window.__pumpkins||[]))){
   const ox=pos.x-o[0],oz=pos.z-o[1],d=Math.hypot(ox,oz),min=o[2]+pr;
   if(d>0&&d<min){pos.x=o[0]+ox/d*min;pos.z=o[1]+oz/d*min;}}
+ for(const h of houseBoxes){if(h[4])continue; /* porch posts, crates, barrel: solid, no phantom */
+  for(const p of [[-1.2,3.85,.18],[1.2,3.85,.18],[2.6,3.2,.55],[-2.7,3.2,.5]]){
+   const c=Math.cos(h[2]),sn=Math.sin(h[2]);
+   const wx=h[0]+(p[0]*c+p[1]*sn)*h[3],wz=h[1]+(-p[0]*sn+p[1]*c)*h[3];
+   const ox=pos.x-wx,oz=pos.z-wz,d=Math.hypot(ox,oz),min=p[2]*h[3]+pr;
+   if(d>0&&d<min){pos.x=wx+ox/d*min;pos.z=wz+oz/d*min;}}}
  for(const o of (window.__trees||[])){
   const ox=pos.x-o[0],oz=pos.z-o[1],d=Math.hypot(ox,oz),min=o[2]+pr;
   if(d>0&&d<min){pos.x=o[0]+ox/d*min;pos.z=o[1]+oz/d*min;}}
@@ -54257,7 +54266,7 @@ function update(){
    camera.position.set(500,13.5,__rc+.01); /* fixed straight top-down: only the room interior */
    camera.lookAt(500,0,__rc);}
   const nearBoy=player.position.distanceTo(boy.getWorldPosition(new THREE.Vector3()))<3.2;
-  $('talk').classList.toggle('hidden',!nearBoy&&!ownHome);
+  $('talk').classList.toggle('hidden',ownHome||!nearBoy);
   const nearBed=ownHome&&Math.hypot(player.position.x-497,player.position.z-557.4)<2.6;
   $('sleep').classList.toggle('hidden',!nearBed);
  }else{
@@ -54274,7 +54283,7 @@ function update(){
    camTarget.lerp(player.position,.08);
    camera.position.lerp(new THREE.Vector3(camTarget.x,camTarget.y+14,camTarget.z+11.5),.07);
    camera.lookAt(camTarget.x,.8,camTarget.z-1.5);}
-  const nearDoor=(Math.abs(player.position.x)<2.4||Math.abs(player.position.x-11)<2.4)&&player.position.z>-8.8&&player.position.z<-5.8;
+  const nearDoor=(Math.abs(player.position.x)<2.4||Math.abs(player.position.x-8.6)<2.4)&&player.position.z>-8.8&&player.position.z<-5.8;
   $('enter').classList.toggle('hidden',!nearDoor);
  }
 
