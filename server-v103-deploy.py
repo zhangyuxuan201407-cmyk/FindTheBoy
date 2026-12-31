@@ -73,7 +73,7 @@ MIN_VERSION="10.3"
 # Per-version pass code: rotated on every release and uploaded with this
 # file. Clients whose code does not match get 426 + the update panel and
 # cannot join. (Version code only, not a secret.)
-UPDATE_CODE = "FTB-10.3-1AF1981C"
+UPDATE_CODE = "FTB-10.3-B669AD3E"
 APK_URL = "/FindTheBoy.apk"
 def code_ok(code):
     return isinstance(code, str) and hmac.compare_digest(code, UPDATE_CODE)
