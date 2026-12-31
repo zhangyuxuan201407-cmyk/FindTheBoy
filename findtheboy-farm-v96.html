@@ -53880,7 +53880,8 @@ function showUpdatePanel(minVer,apk){
  o.appendChild(b);document.body.appendChild(o);}
 (async()=>{for(let attempt=0;attempt<12;attempt++){try{
  const ctl=new AbortController();setTimeout(()=>ctl.abort(),2500);
- const r=await fetch(API_BASE+'/api/version?ver='+GAME_VER+'&code='+encodeURIComponent(UPDATE_CODE),
+ const base=API_BASES[attempt%API_BASES.length];
+ const r=await fetch(base+'/api/version?ver='+GAME_VER+'&code='+encodeURIComponent(UPDATE_CODE),
   {cache:'no-store',signal:ctl.signal});
  const d=await r.json().catch(()=>({}));
  const cmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
@@ -54457,7 +54458,7 @@ addEventListener('orientationchange',()=>setTimeout(__rs,80));setTimeout(__rs,60
  var CAP=100,KEY='ftb_redrain';
  function inEvent(){var n=new Date(),y=n.getFullYear();var start=new Date(y,11,31),end=new Date(y+ (n.getMonth()===0?0:1),0,3,23,59,59);if(n.getMonth()===0){start=new Date(y-1,11,31);end=new Date(y,0,3,23,59,59);}return n>=start&&n<=end;}
  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
- function state(){try{var st=JSON.parse(localStorage.getItem(KEY)||'{}');if(st.day!==today())st={day:today,got:0};return st;}catch(e){return{day:today(),got:0};}}
+ function state(){try{var st=JSON.parse(localStorage.getItem(KEY)||'{}');if(st.day!==today())st={day:today(),got:0};return st;}catch(e){return{day:today(),got:0};}}
  function save(st){localStorage.setItem(KEY,JSON.stringify(st));}
  var btn=document.getElementById('redpacket'),box=document.getElementById('redrain');
  function label(){var st=state();btn.textContent=!inEvent()?'🧧 元旦红包雨 12月31日-1月3日':(st.got>=CAP?'🧧 今日红包已领完':'🧧 元旦红包雨 '+st.got+'/'+CAP);}
