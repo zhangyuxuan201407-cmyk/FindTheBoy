@@ -46,7 +46,16 @@ input{width:100%;padding:13px;border:1px solid #9aa6ad;border-radius:10px;font-s
 .hidden{display:none!important}
 #coinBar{position:absolute;left:12px;top:64px;z-index:7;background:#10202ddd;border:1px solid #ffd94d88;border-radius:999px;padding:8px 14px;color:#ffd94d;font-weight:800;font-size:15px}
 #shopBtn{position:absolute;left:12px;top:108px;z-index:7;border-radius:999px;padding:10px 16px;background:#f2c66d;color:#30220a;font-weight:800}
-#shop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#00000055;z-index:20}
+#shop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#00000055;z-index:40}
+#tasks{z-index:41!important}
+#shop .card,#tasks .card{position:relative;max-height:96%;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:16px 18px}
+#shop .card,#tasks .card{will-change:transform;overscroll-behavior:contain}
+.pullHandle{position:sticky;top:0;z-index:4;width:64px;height:6px;margin:0 auto 10px;border-radius:999px;background:#b9a888;opacity:.85}
+.pullHint{text-align:center;font-size:12px;color:#8a7a5c;margin:-4px 0 8px}
+#shop .card h1,#tasks .card h1{font-size:22px;padding-right:56px}
+#shop .card p,#tasks .card p{margin:8px 0;line-height:1.4}
+#shopClose,#taskClose{position:sticky;bottom:0;width:100%;padding:16px;font-size:18px;z-index:3;background:#d7263d;color:#fff}
+.panelX{position:absolute;top:10px;right:10px;width:52px;height:52px;border-radius:50%;padding:0;font-size:26px;line-height:52px;background:#d7263d;color:#fff;z-index:5}
 #dialog{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#00000055;z-index:20}
 #dayBar{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(540px,48%);height:16px;z-index:9;border:2px solid #ffffffaa;border-radius:999px;overflow:hidden;box-shadow:0 3px 10px #0006;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/800 - 1px),#00000055 calc(100%/800 - 1px),#00000055 calc(100%/800)),linear-gradient(90deg,#111 0,#111 12.5%,#ffd94d 12.5%,#ffd94d 87.5%,#111 87.5%,#111 100%)}
 #dayNeedle{position:absolute;top:-3px;bottom:-3px;width:7px;margin-left:-3px;background:#e63946;border:2px solid #fff;border-radius:3px;left:25%;box-shadow:0 0 8px #e63946;z-index:2}
@@ -64,6 +73,83 @@ input{width:100%;padding:13px;border:1px solid #9aa6ad;border-radius:10px;font-s
 .invSlot{width:52px;height:52px;border-radius:10px;background:#ffffff2e;border:2px solid #ffffff66;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding:0}
 .invSlot.empty{opacity:.45}
 #dayBar .dl{position:absolute;top:0;font-size:10px;line-height:14px;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
+
+/* v10.4 layout fix: no overlapping HUD/buttons (incl. short landscape) */
+#verBadge{top:8px!important;left:10px!important;height:24px;line-height:16px;padding:4px 10px!important;z-index:10}
+#hud{top:38px;left:10px;width:min(260px,28vw);max-width:28vw;padding:8px 10px;font-size:12px;line-height:1.35;max-height:64px;overflow:hidden}
+#hud .small{display:none}
+#dayBar{top:8px;width:min(420px,34vw);height:14px}
+#hint{top:30px;left:50%;width:min(340px,32vw);max-width:32vw;padding:6px 10px;font-size:12px;line-height:1.35;max-height:58px;overflow:hidden}
+#coinBar{left:10px;top:108px;height:34px;line-height:18px;padding:7px 12px;font-size:14px;white-space:nowrap}
+#shopBtn{left:10px;top:148px;width:104px;height:40px;padding:0;font-size:15px;white-space:nowrap}
+#online{left:10px;top:194px;width:min(180px,24vw);max-height:52px;overflow-y:auto;touch-action:pan-y;padding:6px 10px;font-size:12px;line-height:1.45}
+#joy{left:16px;bottom:14px;width:116px;height:116px}
+#knob{width:50px;height:50px}
+#avatar{top:8px;right:10px;width:48px;height:48px;font-size:27px}
+#noticeBtn{top:8px;right:66px;width:48px;height:48px;font-size:20px}
+#viewBtn{top:8px;right:122px;width:48px;height:48px;font-size:12px}
+#redpacket{top:62px!important;right:10px!important;width:min(200px,26vw);height:38px;padding:6px 8px!important;font-size:14px!important;white-space:nowrap;overflow:hidden}
+#noticePanel{top:106px;right:10px;width:min(340px,42vw);max-height:calc(100% - 118px)}
+#digBtn,#rollBtn{right:14px;width:56px;height:56px;font-size:12px;line-height:1.25}
+#digBtn{top:106px;bottom:auto}
+#rollBtn{top:168px;bottom:auto}
+#actions{right:14px;bottom:46px;gap:6px;align-items:stretch}
+#actions button{width:96px;height:38px;padding:0 8px;font-size:14px;white-space:nowrap}
+#uidbadge{right:14px;bottom:8px;height:32px;line-height:18px;padding:6px 12px;font-size:13px;white-space:nowrap}
+#toast{top:auto;bottom:92px;max-width:44vw;text-align:center;padding:9px 16px;font-size:14px}
+#invBar{bottom:8px;gap:5px;padding:5px}
+.invSlot{width:48px;height:48px;font-size:23px}
+@media (max-height:380px){
+ #hud{top:36px;max-height:50px;padding:6px 9px}
+ #hint{top:28px;max-height:46px}
+ #coinBar{top:92px;height:30px;padding:5px 11px}
+ #shopBtn{top:128px;height:36px}
+ #online{top:170px;max-height:38px;padding:4px 9px}
+ #joy{width:104px;height:104px;bottom:8px;left:12px}
+ #avatar,#noticeBtn,#viewBtn{width:44px;height:44px}
+ #noticeBtn{right:62px}#viewBtn{right:114px}
+ #redpacket{top:58px!important;height:34px;font-size:13px!important}
+ #noticePanel{top:98px;max-height:calc(100% - 108px)}
+ #digBtn{top:98px;width:50px;height:50px}
+ #rollBtn{top:154px;width:50px;height:50px}
+ #actions{bottom:42px;gap:5px}
+ #actions button{width:90px;height:34px;font-size:13px}
+ #uidbadge{bottom:6px;height:30px}
+ .invSlot{width:44px;height:44px}
+ #toast{bottom:80px}
+}
+@media (max-width:700px){
+ #hud{width:27vw;max-width:27vw}
+ #hint{width:30vw;max-width:30vw}
+ #online{width:23vw}
+ #invBar{gap:4px;padding:4px}
+ .invSlot{width:42px;height:42px}
+ #actions button{width:88px}
+}
+
+/* v10.4 right group under redpacket + equip button */
+#digBtn{top:104px}#rollBtn{top:166px}
+#actions{top:104px;bottom:auto}
+body.iceWorld #actions{top:228px}
+#enter,#talk,#exit,#sleep{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:auto!important;min-width:132px;height:40px;z-index:8}
+#toast{bottom:136px}
+#equipBtn{position:absolute;left:142px;bottom:40px;width:78px;height:48px;padding:0 4px;border-radius:14px;font-size:14px;z-index:7;background:#eaf6ff;color:#24507a;border:2px solid #7fb2e0;white-space:nowrap}
+#equipBtn:disabled{background:#9aa3a8;color:#e8ecee;border-color:#7d868c;box-shadow:none;opacity:.75}
+#invBar{left:58%}
+.invSlot{position:relative}
+.invSlot.equipped{border-color:#ffd94d;background:#ffd94d55;box-shadow:0 0 0 2px #ffd94d,0 4px 12px #0007;transform:translateY(-4px)}
+.invSlot.selected{outline:3px dashed #fff;outline-offset:2px}
+#digBtn.digDisabled,#digBtn:disabled{background:#9aa3a8;color:#e8ecee;border-color:#7d868c;opacity:.65;box-shadow:none}
+@media (max-height:380px){
+ #digBtn{top:96px}#rollBtn{top:152px}
+ #actions{top:96px}body.iceWorld #actions{top:208px}
+ #actions button{height:32px}
+ #enter,#talk,#exit,#sleep{bottom:76px;height:36px}
+ #toast{bottom:120px}
+ #equipBtn{left:126px;bottom:32px;width:70px;height:44px;font-size:13px}
+}
+@media (max-width:700px){#equipBtn{left:138px;width:70px}}
+@media (max-height:380px) and (max-width:700px){#equipBtn{left:124px}}
 </style></head>
 <body>
 <script>window.addEventListener('error',function(e){var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#c0392b;color:#fff;padding:12px;border-radius:12px;font-size:14px;word-break:break-all';document.body.appendChild(d);}d.textContent='出错了，截图发我：'+(e.message||e.type)+' @'+(e.lineno||'');});</script>
@@ -72,7 +158,7 @@ input{width:100%;padding:13px;border:1px solid #9aa6ad;border-radius:10px;font-s
 <div id="hud" class="panel hidden"><b>🏡 寻找小男孩</b><div id="status">目标：找到红屋顶农舍，进入卧室。</div><div class="small">左手摇杆移动，靠近红屋顶农舍门口点“进入房子”。</div></div>
 <button id="avatar" class="hidden" title="主页">👦</button>
 <div id="hint" class="hidden">探索农场，找到红屋顶农舍那户人家。</div>
-<div id="joy" class="hidden"><div id="knob"></div></div>
+<div id="joy" class="hidden"><div id="knob"></div></div><button id="equipBtn" class="hidden" disabled>装备</button>
 <div id="online" class="hidden"></div>
 <div id="toast"></div>
 <button id="noticeBtn" class="hidden" title="公告">📢</button>
@@ -82,7 +168,7 @@ input{width:100%;padding:13px;border:1px solid #9aa6ad;border-radius:10px;font-s
 <div id="verBadge" style="position:absolute;left:12px;top:12px;z-index:9;background:#0008;color:#fff;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700">v10.4</div>
 <div id="dayBar" title="昼夜刻度条：共800格，每秒1格，白天600格，晚上两边各100格"><span class="dl" style="left:6px">🌙</span><span class="dl" style="left:50%;transform:translateX(-50%)">☀️</span><span class="dl" style="right:6px">🌙</span><div id="dayNeedle"></div></div>
 <div id="noticePanel" class="hidden">
-<b>📢 更新公告 v10.4</b><br>· v10.4 齿轮⚙️和小地图🗺️换地图按钮放到主页单独的空位一行（创建联机世界下面居中，按钮之间留间距、不重叠），右侧原位置不留；左上角每日任务大按钮删掉，每日任务功能保留，入口改到商店里面；橙色左三座、右三座房子恢复到 v10.1 的位置，中间竖路保持加宽，红色对面排不动；冰雪世界缩小到70×70（原来140×140的四分之一），进冰雪落在正中间，边界有围栏走不出去<br>· v10.3 商店加暖宝宝15金币，每天最多买2个，物品栏点穿戴消耗1个、最多穿2个、持续整天次日消失，每穿一个雪球冻僵概率降低25%（穿1个降25%、穿2个降50%）；冰雪世界每次跳落地陷进雪里被困1.5秒不能动，冰雪里不能跑<br>· v10.2 橙色左三座、右三座房子往后移、往两边分开，中间竖路加宽，红色对面排和主角/小男孩房子不动；右侧加小地图按钮🗺️和齿轮⚙️切换主城/冰雪世界，冰雪世界是大平原雪地、没有房子、一直下雪，冰雪里隐藏每日任务/公告/时间，商店金币保留，鞋子在雪地不生效；正下方五格半透明物品栏显示买了的鞋子和小雪球；小雪球在冰雪地下挖雪团（间隔1.5秒、最多存3个），抛物线丢出，命中10%概率僵直2秒，命中冷却10秒、没命中0秒；大雪球在雪地滚20秒到最大，滚时减速，团到和主角一样高变金色才能粘住联机同伴滚到墙边/地图边缘破碎埋雪，被埋连点两次挣扎，2秒没点完10秒自动出来<br>· v10.1 对面六座房子再往后移，街道更宽；左边三座、右边三座各往外移，中间放大；每日任务奖励改成找小男孩+10金币、联机+5金币、打开商店+5金币；联机任务必须真有人进你的世界或你进别人的世界才算完成，点创建/加入按钮不算；检查树、石头、路灯、南瓜不和房子重合<br>· v10.0 联机远程玩家强制可见；红包金币存档修复；一天800格（白天600、晚上两边各100）；每日任务（找小男孩+10/联机+5/开商店+5）；时间指针明显移动；对面房子后移不贴路；商店加速鞋20金币永久+10%移速、弹跳鞋50金币永久大幅弹跳能站房子上；删小男孩家栅栏；狗村民碰障碍转头<br>· v9.9 地图改成街道：主角和小男孩房子左边三座、右边三座，对面一排六个，其他旧房子删除；加入对方世界按钮修好；床是实体能站上去<br>· 元旦红包雨活动（12月31日-1月3日）：红包一直重复往下掉，点一个得1~10金币，每天最多领100金币，领满不再刷新；修进游戏报错；红包次数正常增加；旧版本更新提示两个地址轮换检查；主角家里没有小男孩；室内视角固定正上方，只看得见屋里<br>· v9.6 主角家有自己的建模（蓝墙蓝被），屋里没有小男孩，躺床姿势修好；动物分散到农场各处，不再挤成一堆；小男孩家里补齐建模：沙发、电视、书架、厨房、盆栽、挂钟；多人联机时暂时移除小男孩，单人游玩时加回来；栅栏有小男孩专属空气墙，只有小男孩不能进，主角跳进去；暂时移除池塘；检查树的建模，不再和建筑物重叠；稻草垛可以跳过去；地图外面补好贴图：大草原、草地斑块、花和远山；靠近狗形角色喊主人有声音了；修复时间有时候不动；床只有晚上能睡，躺 10 秒才天亮；动物和 NPC 不能进入建筑物；进屋后是另外一块独立区域，上帝视角只能看见房间里面的东西；狗和人的建模不重合；狗和行人有正常人作息 AI：早上干活、中午吃饭休息、下午散步串门、晚上回家睡觉<br>· v9.4 国内直连也能分配 UID：游戏优先走 https 地址连服务器，连不上自动换直连地址；实在连不上用本地 UID 离线游玩<br>· v9.3 行人和两个人面人身狗形角色加 AI：碰到建筑物/栅栏会自动向左、右或后面绕行；小男孩不能进围栏，只有主角能进；检查所有房子建模，碰撞贴合墙体，没有虚模；小男孩晚上回家睡觉；主角也有自己的家（蓝墙红顶，在小男孩家旁边做邻居，和小男孩家一样没房顶、进屋上帝视角，家里有床，躺下睡觉自动跳过夜晚）<br>· v9.2 修复点“和小男孩说话”没反应，对话框正常弹出；后台点“重置存档”后，下次进游戏位置真的重置回出生点；每次进游戏都把版本号发给服务器，后台能看到每个玩家的版本；新增金币系统和商店（商品即将上架）<br>· v9.0 新增昼夜刻度条：共1440格、每秒过1格，中间黄色960格为天亮、两边黑色各240格为天黑；UID分配与检测加速；主角可以跳过栅栏和南瓜；NPC撞到建筑物会自动往左/右/后绕行；存档只保留角色状态，退出后小男孩重置回卧室；新增版本更新码，更新码不符合会弹出更新面板且不能加入游戏；加强后台与服务器连接；拆掉小男孩家的房顶和二楼地板，进入小男孩家改成天上往下看的上帝视角，离开房子恢复第三人称<br>· v8.9 恢复空气墙：建筑、栅栏、南瓜恢复实体碰撞，不能再穿过去<br>· v8.8 修复游戏内点“下载新版软件”没反应，更新时会自动跳到浏览器下载<br>· v8.7 修复小男孩不在家里：没找到时小男孩固定在卧室里，进屋就能找到；南瓜分布更分散、不再密集；去掉南瓜和栅栏的空气墙，可以直接走过去；服务器连接自动重试，后台和在线列表更容易连上<br>· v8.6 小男孩在家验证：启动自动检查，没找到时小男孩在家门口；去掉建筑物空气墙<br>· v8.6 强制更新：老版本不更新不能玩，打开会提示下载新版；地图边界扩大到 140×140<br>· v8.4 修复改 ID 后在线列表还显示旧 ID<br>· v8.3 服务器迁到新加坡，软件和后台改连新地址<br>· v8.2 后台管理显示每个玩家的游戏版本<br>· v8.1 修复软件连不上服务器，后台管理与软件互通；连上前不再显示旧 UID<br>· v8.0 UID 必须由服务器分配，连不上自动重试，不再自己探号<br>· v7.9 小男孩不能穿过任何有实体模型的建筑/物体<br>· v7.8 公告补齐 v2.7–v7.7 全部更新记录<br>· v7.7 左上角显示版本号，公告写明每次更新内容<br>· v7.6 小男孩皮肤变白<br>· v7.5 小男孩换成照片形象（黑波波头+眼镜+黑外套+米色长裤）<br>· v7.4 修复跳按钮<br>· v7.3 修复启动顺序，进游戏不再卡住<br>· v7.0 UID 改纯数字<br>· v6.9 修启动报错<br>· v6.8 报错红条提示<br>· v6.7 删除密码验证，打开自动进游戏<br>· v6.6 主页按钮改按下触发<br>· v6.5 自动识别设备分配 UID<br>· v6.4 联机 UID 改数字键盘<br>· v6.3 暂时删除登录系统<br>· v6.2 注册密码改 8 位<br>· v6.0 账号系统升级（哈希+令牌+限流）<br>· v5.9 版本号改 5.9 起每次 +0.1<br>· v58 退出自动保存，取消保存按钮<br>· v57 新增账号登录/注册<br>· v56 彻底删除进入密码<br>· v55 固定签名<br>· v54 取消密码<br>· v53 新增跑和跳<br>· v52 软件封面换小男孩<br>· v51 联机队友实体碰撞<br>· v50 修第二次进不去，UID 缩短<br>· v49 APK 版联网<br>· v48 小男孩的家换粉蓝装修<br>· v47 全部建筑实体碰撞<br>· v46 公告贴在公告按钮下面<br>· v45 更换密码并隐藏提示<br>· v44 关闭第一人称<br>· v41 UID 云存档<br>· v38 鸡卡住会飞<br>· v35 第一/第三人称切换<br>· v34 密码键盘滑动优化<br>· v31 滑动阻力减小<br>· v30 公告按钮<br>· v27 新增更新公告<br>· v26 扩大地图边界<br>· v25 保存提示<br>· v23 NPC 生活 AI<br>· v22 服务器分配 UID<br>· v19 在线列表<br>· v18 人和动物实体碰撞<br>· v16 右下角 UID 显示<br>· v14 树木实体碰撞<br>· v13 栅栏实体碰撞<br>· v12 房子实体碰撞<br>· v11 主页优化+UID 数字键盘<br>· v10 屋顶修复<br>· v2.7–v9 农场版上线、主页、UID、联机、名字系统迭代<br>
+<b>📢 更新公告 v10.4</b><br>· v10.4 右侧按钮组往上移：紧贴「今日红包已领完」下面开始排，团雪球/滚雪球/跑/跳等距不重叠；道具加装备/卸下：点物品栏道具可装备/卸下，装备的格子金色高亮，摇杆右侧有装备/卸下按钮；加速鞋/弹跳鞋只有装备时生效、卸下失效，暖宝宝装备=穿戴、卸下返还持有数；滚大雪球的时候不能团雪球，团雪球按钮变灰禁用，滚完恢复；雪球带到主世界立刻融化：切回主世界小雪球数量清零、大雪球消失<br>· v10.4 界面按钮重新排版不重叠：左上版本号/标题提示/金币/商店/玩家列表纵向错开，商店在金币下方；右上头像、公告、视角一排，红包在头像下方；右侧团雪球、滚雪球、跑、跳纵向等距分开，窄横屏也不重叠<br>· v10.4 商店/每日任务面板加下滑：手指下滑滚动内容，滑到顶再下拉会跟随手指，拉够松手关闭面板，滑动不误触购买/领取按钮；修商店无法退出：右上角加大✕、底部红色关闭按钮固定可见，点商店外面或按返回也能关；齿轮⚙️和小地图🗺️换地图按钮放到主页单独的空位一行（创建联机世界下面居中，按钮之间留间距、不重叠），右侧原位置不留；左上角每日任务大按钮删掉，每日任务功能保留，入口改到商店里面；橙色左三座、右三座房子恢复到 v10.1 的位置，中间竖路保持加宽，红色对面排不动；冰雪世界缩小到70×70（原来140×140的四分之一），进冰雪落在正中间，边界有围栏走不出去<br>· v10.3 商店加暖宝宝15金币，每天最多买2个，物品栏点穿戴消耗1个、最多穿2个、持续整天次日消失，每穿一个雪球冻僵概率降低25%（穿1个降25%、穿2个降50%）；冰雪世界每次跳落地陷进雪里被困1.5秒不能动，冰雪里不能跑<br>· v10.2 橙色左三座、右三座房子往后移、往两边分开，中间竖路加宽，红色对面排和主角/小男孩房子不动；右侧加小地图按钮🗺️和齿轮⚙️切换主城/冰雪世界，冰雪世界是大平原雪地、没有房子、一直下雪，冰雪里隐藏每日任务/公告/时间，商店金币保留，鞋子在雪地不生效；正下方五格半透明物品栏显示买了的鞋子和小雪球；小雪球在冰雪地下挖雪团（间隔1.5秒、最多存3个），抛物线丢出，命中10%概率僵直2秒，命中冷却10秒、没命中0秒；大雪球在雪地滚20秒到最大，滚时减速，团到和主角一样高变金色才能粘住联机同伴滚到墙边/地图边缘破碎埋雪，被埋连点两次挣扎，2秒没点完10秒自动出来<br>· v10.1 对面六座房子再往后移，街道更宽；左边三座、右边三座各往外移，中间放大；每日任务奖励改成找小男孩+10金币、联机+5金币、打开商店+5金币；联机任务必须真有人进你的世界或你进别人的世界才算完成，点创建/加入按钮不算；检查树、石头、路灯、南瓜不和房子重合<br>· v10.0 联机远程玩家强制可见；红包金币存档修复；一天800格（白天600、晚上两边各100）；每日任务（找小男孩+10/联机+5/开商店+5）；时间指针明显移动；对面房子后移不贴路；商店加速鞋20金币永久+10%移速、弹跳鞋50金币永久大幅弹跳能站房子上；删小男孩家栅栏；狗村民碰障碍转头<br>· v9.9 地图改成街道：主角和小男孩房子左边三座、右边三座，对面一排六个，其他旧房子删除；加入对方世界按钮修好；床是实体能站上去<br>· 元旦红包雨活动（12月31日-1月3日）：红包一直重复往下掉，点一个得1~10金币，每天最多领100金币，领满不再刷新；修进游戏报错；红包次数正常增加；旧版本更新提示两个地址轮换检查；主角家里没有小男孩；室内视角固定正上方，只看得见屋里<br>· v9.6 主角家有自己的建模（蓝墙蓝被），屋里没有小男孩，躺床姿势修好；动物分散到农场各处，不再挤成一堆；小男孩家里补齐建模：沙发、电视、书架、厨房、盆栽、挂钟；多人联机时暂时移除小男孩，单人游玩时加回来；栅栏有小男孩专属空气墙，只有小男孩不能进，主角跳进去；暂时移除池塘；检查树的建模，不再和建筑物重叠；稻草垛可以跳过去；地图外面补好贴图：大草原、草地斑块、花和远山；靠近狗形角色喊主人有声音了；修复时间有时候不动；床只有晚上能睡，躺 10 秒才天亮；动物和 NPC 不能进入建筑物；进屋后是另外一块独立区域，上帝视角只能看见房间里面的东西；狗和人的建模不重合；狗和行人有正常人作息 AI：早上干活、中午吃饭休息、下午散步串门、晚上回家睡觉<br>· v9.4 国内直连也能分配 UID：游戏优先走 https 地址连服务器，连不上自动换直连地址；实在连不上用本地 UID 离线游玩<br>· v9.3 行人和两个人面人身狗形角色加 AI：碰到建筑物/栅栏会自动向左、右或后面绕行；小男孩不能进围栏，只有主角能进；检查所有房子建模，碰撞贴合墙体，没有虚模；小男孩晚上回家睡觉；主角也有自己的家（蓝墙红顶，在小男孩家旁边做邻居，和小男孩家一样没房顶、进屋上帝视角，家里有床，躺下睡觉自动跳过夜晚）<br>· v9.2 修复点“和小男孩说话”没反应，对话框正常弹出；后台点“重置存档”后，下次进游戏位置真的重置回出生点；每次进游戏都把版本号发给服务器，后台能看到每个玩家的版本；新增金币系统和商店（商品即将上架）<br>· v9.0 新增昼夜刻度条：共1440格、每秒过1格，中间黄色960格为天亮、两边黑色各240格为天黑；UID分配与检测加速；主角可以跳过栅栏和南瓜；NPC撞到建筑物会自动往左/右/后绕行；存档只保留角色状态，退出后小男孩重置回卧室；新增版本更新码，更新码不符合会弹出更新面板且不能加入游戏；加强后台与服务器连接；拆掉小男孩家的房顶和二楼地板，进入小男孩家改成天上往下看的上帝视角，离开房子恢复第三人称<br>· v8.9 恢复空气墙：建筑、栅栏、南瓜恢复实体碰撞，不能再穿过去<br>· v8.8 修复游戏内点“下载新版软件”没反应，更新时会自动跳到浏览器下载<br>· v8.7 修复小男孩不在家里：没找到时小男孩固定在卧室里，进屋就能找到；南瓜分布更分散、不再密集；去掉南瓜和栅栏的空气墙，可以直接走过去；服务器连接自动重试，后台和在线列表更容易连上<br>· v8.6 小男孩在家验证：启动自动检查，没找到时小男孩在家门口；去掉建筑物空气墙<br>· v8.6 强制更新：老版本不更新不能玩，打开会提示下载新版；地图边界扩大到 140×140<br>· v8.4 修复改 ID 后在线列表还显示旧 ID<br>· v8.3 服务器迁到新加坡，软件和后台改连新地址<br>· v8.2 后台管理显示每个玩家的游戏版本<br>· v8.1 修复软件连不上服务器，后台管理与软件互通；连上前不再显示旧 UID<br>· v8.0 UID 必须由服务器分配，连不上自动重试，不再自己探号<br>· v7.9 小男孩不能穿过任何有实体模型的建筑/物体<br>· v7.8 公告补齐 v2.7–v7.7 全部更新记录<br>· v7.7 左上角显示版本号，公告写明每次更新内容<br>· v7.6 小男孩皮肤变白<br>· v7.5 小男孩换成照片形象（黑波波头+眼镜+黑外套+米色长裤）<br>· v7.4 修复跳按钮<br>· v7.3 修复启动顺序，进游戏不再卡住<br>· v7.0 UID 改纯数字<br>· v6.9 修启动报错<br>· v6.8 报错红条提示<br>· v6.7 删除密码验证，打开自动进游戏<br>· v6.6 主页按钮改按下触发<br>· v6.5 自动识别设备分配 UID<br>· v6.4 联机 UID 改数字键盘<br>· v6.3 暂时删除登录系统<br>· v6.2 注册密码改 8 位<br>· v6.0 账号系统升级（哈希+令牌+限流）<br>· v5.9 版本号改 5.9 起每次 +0.1<br>· v58 退出自动保存，取消保存按钮<br>· v57 新增账号登录/注册<br>· v56 彻底删除进入密码<br>· v55 固定签名<br>· v54 取消密码<br>· v53 新增跑和跳<br>· v52 软件封面换小男孩<br>· v51 联机队友实体碰撞<br>· v50 修第二次进不去，UID 缩短<br>· v49 APK 版联网<br>· v48 小男孩的家换粉蓝装修<br>· v47 全部建筑实体碰撞<br>· v46 公告贴在公告按钮下面<br>· v45 更换密码并隐藏提示<br>· v44 关闭第一人称<br>· v41 UID 云存档<br>· v38 鸡卡住会飞<br>· v35 第一/第三人称切换<br>· v34 密码键盘滑动优化<br>· v31 滑动阻力减小<br>· v30 公告按钮<br>· v27 新增更新公告<br>· v26 扩大地图边界<br>· v25 保存提示<br>· v23 NPC 生活 AI<br>· v22 服务器分配 UID<br>· v19 在线列表<br>· v18 人和动物实体碰撞<br>· v16 右下角 UID 显示<br>· v14 树木实体碰撞<br>· v13 栅栏实体碰撞<br>· v12 房子实体碰撞<br>· v11 主页优化+UID 数字键盘<br>· v10 屋顶修复<br>· v2.7–v9 农场版上线、主页、UID、联机、名字系统迭代<br>
 <b>【世界系统】</b>地图边界由 68×62 扩展至 112×112，新增外围栅栏与环形林带作为世界边界碰撞体；地形、路径及植被散布范围同步扩展，雾效与阴影相机覆盖范围相应上调。<br>
 <b>【UID 系统】</b>UID 改由服务器端原子递增计数器统一分配（格式 PLAYER_100001 起），计数器持久化存储，重启不回滚；按设备标识幂等分配，重复请求返回同一 UID；分配接口异步非阻塞，实测响应约 30ms；客户端实时显示分配状态，失败自动重试。<br>
 <b>【在线系统】</b>新增心跳保活与在线列表接口，实时展示全部在线玩家 UID；联机玩家头顶渲染 UID 名牌（深度测试关闭，遮挡可见）。<br>
@@ -118,8 +204,8 @@ input{width:100%;padding:13px;border:1px solid #9aa6ad;border-radius:10px;font-s
 <div style="color:#fff;text-align:center;font-size:14px;margin-bottom:8px">⌨️ 输入对方 UID</div>
 <div id="uidrows" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></div>
 <div id="coinBar" class="hidden">🪙 <span id="coinNum">0</span></div>
-<button id="shopBtn" class="hidden">🛒 商店</button><div id="tasks" class="hidden" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#00000055;z-index:20"><div class="card"><h1>📋 每日任务</h1><div id="taskList"></div><button id="taskClose" style="width:100%">关闭</button></div></div>
-<div id="shop" class="hidden"><div class="card"><h1>🛒 商店</h1><p>🪙 我的金币：<b id="shopCoins">0</b></p><div id="shopItems"><p>👟 加速鞋 20金币：永久移速+10% <button id="buySpeed">购买</button></p><p>🦘 弹跳鞋 50金币：永久大幅弹跳，能跳上房子 <button id="buyJump">购买</button></p><p>🔥 暖宝宝 15金币：每天最多买2个，穿上每穿一个冻僵概率-25% <button id="buyWarm">购买</button></p></div><button id="taskBtn" class="hidden" style="width:100%;margin:8px 0;border-radius:999px;padding:12px 16px;background:#7ab8d9;color:#10202d;font-weight:800">📋 每日任务（领取金币）</button><button id="shopClose" style="width:100%">关闭</button></div></div>
+<button id="shopBtn" class="hidden">🛒 商店</button><div id="tasks" class="hidden" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#00000055;z-index:20"><div class="card"><button id="taskX" class="panelX" aria-label="关闭每日任务">✕</button><h1>📋 每日任务</h1><div id="taskList"></div><button id="taskClose">✕ 关闭</button></div></div>
+<div id="shop" class="hidden"><div class="card"><button id="shopX" class="panelX" aria-label="关闭商店">✕</button><h1>🛒 商店</h1><p>🪙 我的金币：<b id="shopCoins">0</b></p><div id="shopItems"><p>👟 加速鞋 20金币：永久移速+10% <button id="buySpeed">购买</button></p><p>🦘 弹跳鞋 50金币：永久大幅弹跳，能跳上房子 <button id="buyJump">购买</button></p><p>🔥 暖宝宝 15金币：每天最多买2个，穿上每穿一个冻僵概率-25% <button id="buyWarm">购买</button></p></div><button id="taskBtn" class="hidden" style="width:100%;margin:8px 0;border-radius:999px;padding:12px 16px;background:#7ab8d9;color:#10202d;font-weight:800">📋 每日任务（领取金币）</button><button id="shopClose">✕ 关闭商店</button></div></div>
 <div id="dialog" class="hidden"><div class="card"><h1 id="dtitle">小男孩</h1><p id="dtext">你好！</p>
 <button id="close" style="width:100%">继续探索</button></div></div>
 </div>
@@ -53665,7 +53751,7 @@ function showDialog(t,s){$('dtitle').textContent=t;$('dtext').textContent=s;$('d
 let netStarted=false;
 let myUid=null,peer=null,netMode='solo',hostConn=null,myName=null,namePeer=null;
 function unlockOK(){
- ['hud','hint','actions','joy','avatar','noticeBtn','coinBar','shopBtn','taskBtn','invBar'].forEach(id=>$(id).classList.remove('hidden'));
+ ['hud','hint','actions','joy','avatar','noticeBtn','coinBar','shopBtn','taskBtn','invBar','equipBtn'].forEach(id=>$(id).classList.remove('hidden'));
  $('home').classList.remove('hidden');
  $('stepStart').classList.remove('hidden');
  $('readyText').textContent='准备好了！点开始游戏进农场。';
@@ -53684,11 +53770,15 @@ $('sleep').onclick=()=>{const tick=(200+Math.floor((Date.now()-__dayStart)/1000)
  setTimeout(()=>{clearInterval(iv);window.__skipNight&&window.__skipNight();
   toast('☀️ 天亮了！');
   player.position.set(498.8,0,557.4);player.rotation.set(0,0,0);},10000);};
-$('shopBtn').onclick=()=>{refreshCoins();__refreshShop();$('shop').classList.remove('hidden');if(window.__taskDone)__taskDone('shop');};
-$('shopClose').onclick=()=>$('shop').classList.add('hidden');
+const __closeShop=()=>$('shop').classList.add('hidden');
+const __openShop=()=>{refreshCoins();__refreshShop();const c=$('shop').querySelector('.card');if(c){c.scrollTop=0;c.style.transform='';c.style.opacity='';}$('shop').classList.remove('hidden');try{history.pushState({ftbPanel:'shop'},'');}catch(e){}if(window.__taskDone)__taskDone('shop');};
+$('shopBtn').onclick=__openShop;
+['shopClose','shopX'].forEach(id=>{const b=$(id);b.onclick=__closeShop;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();__closeShop();});b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();__closeShop();},{passive:false});});
+$('shop').addEventListener('pointerdown',e=>{if(e.target===$('shop'))__closeShop();});
+$('shop').addEventListener('click',e=>{if(e.target===$('shop'))__closeShop();});
 window.__refreshShop=()=>{if(window.__refreshInv)__refreshInv();const a=$('buySpeed'),b=$('buyJump');if(a){a.textContent=speedShoes?'已拥有':'购买';a.disabled=speedShoes;}if(b){b.textContent=jumpShoes?'已拥有':'购买';b.disabled=jumpShoes;}const w=$('buyWarm');if(w){const st=__warmState();w.textContent=st.bought>=2?'今日已买满':'购买（今日'+st.bought+'/2）';w.disabled=st.bought>=2;}};
-$('buySpeed').onclick=()=>{if(speedShoes)return;if(coins<20){toast('金币不够，要20金币');return;}coins-=20;speedShoes=true;refreshCoins();__refreshShop();if(window.__refreshInv)__refreshInv();save();toast('👟 加速鞋买好了，移速+10%');};
-$('buyJump').onclick=()=>{if(jumpShoes)return;if(coins<50){toast('金币不够，要50金币');return;}coins-=50;jumpShoes=true;refreshCoins();__refreshShop();if(window.__refreshInv)__refreshInv();save();toast('🦘 弹跳鞋买好了，能跳上房子');};
+$('buySpeed').onclick=()=>{if(speedShoes)return;if(coins<20){toast('金币不够，要20金币');return;}coins-=20;speedShoes=true;if(window.__setEquip)__setEquip('speed',true);refreshCoins();__refreshShop();if(window.__refreshInv)__refreshInv();save();toast('👟 加速鞋买好了，移速+10%');};
+$('buyJump').onclick=()=>{if(jumpShoes)return;if(coins<50){toast('金币不够，要50金币');return;}coins-=50;jumpShoes=true;if(window.__setEquip)__setEquip('jump',true);refreshCoins();__refreshShop();if(window.__refreshInv)__refreshInv();save();toast('🦘 弹跳鞋买好了，能跳上房子');};
 window.__warmState=()=>{const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();let st;try{st=JSON.parse(localStorage.getItem('ftb_warm')||'{}')}catch(e){st={}}if(st.day!==day)st={day,bought:0,held:0,worn:0};return st;};
 window.__warmSave=st=>{try{localStorage.setItem('ftb_warm',JSON.stringify(st))}catch(e){}};
 window.__warmWorn=()=>__warmState().worn||0;
@@ -53699,8 +53789,56 @@ function __taskSave(st){try{localStorage.setItem('ftb_tasks',JSON.stringify(st))
 window.__taskDone=k=>{const st=__taskState();if(!st.done[k]){st.done[k]=1;__taskSave(st);toast('📋 每日任务完成，去领取金币');}};
 function __renderTasks(){const st=__taskState();$('taskList').innerHTML=__taskDefs.map(([k,name,n])=>'<p>'+name+' +'+n+'金币 '+(st.claimed[k]?'<b>已领取</b>':st.done[k]?'<button data-task="'+k+'">领取</button>':'<span>未完成</span>')+'</p>').join('');
  document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const st2=__taskState(),k=b.dataset.task,def=__taskDefs.find(d=>d[0]===k);if(st2.done[k]&&!st2.claimed[k]){st2.claimed[k]=1;__taskSave(st2);addCoins(def[2]);__renderTasks();}});}
-$('taskBtn').onclick=()=>{__renderTasks();$('shop').classList.add('hidden');$('tasks').classList.remove('hidden');};
-$('taskClose').onclick=()=>$('tasks').classList.add('hidden');
+$('taskBtn').onclick=()=>{__renderTasks();$('shop').classList.add('hidden');const c=$('tasks').querySelector('.card');if(c){c.scrollTop=0;c.style.transform='';c.style.opacity='';}$('tasks').classList.remove('hidden');};
+const __closeTasks=()=>$('tasks').classList.add('hidden');
+['taskClose','taskX'].forEach(id=>{const b=$(id);b.onclick=__closeTasks;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();__closeTasks();});b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();__closeTasks();},{passive:false});});
+$('tasks').addEventListener('pointerdown',e=>{if(e.target===$('tasks'))__closeTasks();});
+$('tasks').addEventListener('click',e=>{if(e.target===$('tasks'))__closeTasks();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){__closeShop();__closeTasks();}});
+addEventListener('popstate',()=>{if(!$('shop').classList.contains('hidden'))__closeShop();if(!$('tasks').classList.contains('hidden'))__closeTasks();});
+// v10.4 下滑滚动 + 滑到顶下拉关闭（商店/每日任务）
+function __pullClose(panelId,closeFn){
+ const panel=$(panelId),card=panel.querySelector('.card');if(!card)return;
+ const handle=document.createElement('div');handle.className='pullHandle';card.insertBefore(handle,card.firstChild);
+ const hint=document.createElement('div');hint.className='pullHint';hint.textContent='下滑看内容 · 滑到顶再下拉关闭';card.insertBefore(hint,handle.nextSibling);
+ let startY=0,startX=0,pulling=false,dragged=false,active=false,suppressUntil=0;
+ const reset=(anim)=>{card.style.transition=anim?'transform .25s ease,opacity .25s ease':'none';card.style.transform='';card.style.opacity='';};
+ card.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1)return;
+   if(e.target.closest&&e.target.closest('#shopClose,#shopX,#taskClose,#taskX')){active=false;return;}
+   active=true;pulling=false;dragged=false;startY=e.touches[0].clientY;startX=e.touches[0].clientX;reset(false);
+ },{passive:true});
+ card.addEventListener('touchmove',e=>{
+   if(!active||e.touches.length!==1)return;
+   const dy=e.touches[0].clientY-startY,dx=e.touches[0].clientX-startX;
+   if(Math.abs(dy)>10||Math.abs(dx)>10)dragged=true;
+   if(!pulling&&card.scrollTop<=0&&dy>8&&dy>Math.abs(dx))pulling=true;
+   if(pulling){
+     e.preventDefault();
+     const pull=Math.max(0,dy);
+     card.style.transform='translateY('+(pull*0.55)+'px)';
+     card.style.opacity=String(Math.max(.55,1-pull/420));
+   }
+ },{passive:false});
+ const end=e=>{
+   if(!active)return;active=false;
+   if(dragged)suppressUntil=Date.now()+400;
+   if(pulling){
+     const dy=(e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientY:startY)-startY;
+     pulling=false;
+     if(dy>110){reset(true);card.scrollTop=0;closeFn();}
+     else reset(true);
+   }
+ };
+ card.addEventListener('touchend',end,{passive:true});
+ card.addEventListener('touchcancel',()=>{active=false;pulling=false;reset(true);},{passive:true});
+ card.addEventListener('click',e=>{
+   if(Date.now()<suppressUntil){e.preventDefault();e.stopPropagation();suppressUntil=0;}
+ },true);
+}
+__pullClose('shop',__closeShop);
+__pullClose('tasks',__closeTasks);
+
 refreshCoins();
 const talkFn=()=>{found=true;boyOut=true;if(window.__taskDone)__taskDone('find');
  showDialog('小男孩','你好！你找到我啦！我也想出去玩，我们一起去农场里玩吧！点“离开房子”，我跟你一起出去。');
@@ -53873,7 +54011,7 @@ function setPlayEnabled(on){
 let API_BASE=location.hostname.includes('appassets')?'https://typing-jaguar-shannon-verde.trycloudflare.com':'';
 const API_BASES=location.hostname.includes('appassets')?['https://typing-jaguar-shannon-verde.trycloudflare.com','http://sg-sgp08.altare.global:39520']:[''];
 const GAME_VER='10.4';
-const UPDATE_CODE='FTB-10.4-F9E629D0'; // per-version pass code, rotated every release
+const UPDATE_CODE='FTB-10.4-196A7A15'; // per-version pass code, rotated every release
 let serverOnline=[];
 let __updateShown=false;
 function showUpdatePanel(minVer,apk){
@@ -54047,11 +54185,11 @@ $('btnRun').onclick=()=>{if(window.__world==='ice'){window.__running=false;$('bt
  $('btnRun').textContent=window.__running?'🏃 跑（开）':'🏃 跑';
  toast(window.__running?'🏃 跑起来了':'🚶 走路');};
 const doJump=e=>{e.preventDefault();e.stopPropagation();
- if(player.position.y<=6.1&&!window.__jumpV)window.__jumpV=(jumpShoes&&window.__world!=='ice')?16:9;};
+ if(player.position.y<=6.1&&!window.__jumpV)window.__jumpV=(jumpShoes&&window.__equip&&window.__equip.jump&&window.__world!=='ice')?16:9;};
 $('btnJump').addEventListener('pointerdown',doJump);
 $('btnJump').addEventListener('touchstart',doJump,{passive:false});
 $('btnJump').addEventListener('click',doJump);
-addEventListener('keydown',e=>{if(e.code==='Space'&&player.position.y<=6.1&&!window.__jumpV)window.__jumpV=(jumpShoes&&window.__world!=='ice')?16:8.5;
+addEventListener('keydown',e=>{if(e.code==='Space'&&player.position.y<=6.1&&!window.__jumpV)window.__jumpV=(jumpShoes&&window.__equip&&window.__equip.jump&&window.__world!=='ice')?16:8.5;
  if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&window.__world!=='ice')window.__running=true;});
 addEventListener('keyup',e=>{if(e.code==='ShiftLeft'||e.code==='ShiftRight')window.__running=false;});
 $('noticeBtn').onclick=()=>$('noticePanel').classList.toggle('hidden');
@@ -54242,7 +54380,7 @@ const camTarget=new THREE.Vector3(0,0,17);
 function update(){
  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  updateDayNight();
- let dx=0,dz=0;const sp=((window.__running&&window.__world!=='ice')?11:6.2)*((speedShoes&&window.__world!=='ice')?1.1:1)*(window.__moveMul==null?1:window.__moveMul)*dt;
+ let dx=0,dz=0;const sp=((window.__running&&window.__world!=='ice')?11:6.2)*((speedShoes&&window.__equip&&window.__equip.speed&&window.__world!=='ice')?1.1:1)*(window.__moveMul==null?1:window.__moveMul)*dt;
  if(keys.w||keys.arrowup)dz-=1;if(keys.s||keys.arrowdown)dz+=1;
  if(keys.a||keys.arrowleft)dx-=1;if(keys.d||keys.arrowright)dx+=1;
  dx+=joy.x;dz+=joy.y;
@@ -54495,6 +54633,7 @@ function __setWorld(w){
  for(const k of remotes.values())k.visible=((k.userData.world||'main')===w);
  $('worldNow').textContent='现在：'+(w==='ice'?'冰雪世界':'主城');
  $('worldPanel').classList.add('hidden');__applyWorldUI();
+ if(w==='main'){let __melted=false;try{if(typeof __smallSnow!=='undefined'&&__smallSnow>0){__smallSnow=0;__melted=true;}if(typeof __big!=='undefined'&&__big){scene.remove(__big.m);__big=null;__melted=true;}if(typeof __projectiles!=='undefined'){for(const __pr of __projectiles)scene.remove(__pr.m);__projectiles.length=0;}}catch(e){}if(__melted)setTimeout(()=>toast('☀️ 雪球带到主世界融化了'),600);if(window.__refreshInv)__refreshInv();}
  toast(w==='ice'?'❄️ 来到冰雪世界':'🏡 回到主城');save();
 }
 $('gearBtn').onclick=()=>{$('worldNow').textContent='现在：'+(window.__world==='ice'?'冰雪世界':'主城');$('worldPanel').classList.toggle('hidden');};
@@ -54506,7 +54645,7 @@ if(window.__snowPts)__snowPts.visible=(window.__world==='ice');
 window.__moveMul=1;let __smallSnow=0,__digging=false,__lastDig=0,__lastThrow=0,__throwCdUntil=0;
 let __stunUntil=0,__buriedUntil=0,__struggleTaps=0,__struggleDeadline=0;
 const __projectiles=[];let __big=null;
-function __applyWorldUI(){const ice=window.__world==='ice';
+function __applyWorldUI(){const ice=window.__world==='ice';document.body.classList.toggle('iceWorld',ice);
  ['taskBtn','noticeBtn','dayBar'].forEach(id=>{const e=$(id);if(e)e.classList.toggle('hidden',ice);});
  if(ice){$('noticePanel').classList.add('hidden');$('tasks').classList.add('hidden');}
  $('digBtn').classList.toggle('hidden',!ice);$('rollBtn').classList.toggle('hidden',!ice);
@@ -54526,6 +54665,7 @@ $('struggleBtn').onclick=()=>{if(Date.now()>__struggleDeadline)return;
  if(++__struggleTaps>=2){__buriedUntil=0;$('struggleBtn').classList.add('hidden');toast('💪 挣扎出来了！');}};
 $('digBtn').onclick=()=>{const now=Date.now();
  if(window.__world!=='ice')return;
+ if(__big&&__big.rolling){toast('🌕 滚大雪球的时候不能团雪球');return;}
  if(__smallSnow>=3){toast('小雪球最多存3个');return;}
  if(__digging||now-__lastDig<1500){toast('团雪球间隔1.5秒，等一下');return;}
  __digging=true;__lastDig=now;player.scale.y=.72;toast('⚪ 蹲下挖雪团雪球…');
@@ -54548,7 +54688,7 @@ $('rollBtn').onclick=()=>{if(window.__world!=='ice')return;
  else if(__big.rolling){__big.rolling=false;__big.launched=true;
   const a=player.rotation.y;__big.vx=Math.sin(a)*13;__big.vz=Math.cos(a)*13;
   toast(__big.golden?'🌕 金色大雪球扔出去了！':'⚪ 没团满，只算小雪球扔出去了');}};
-setInterval(()=>{const now=Date.now(),dt=.05;
+setInterval(()=>{const now=Date.now(),dt=.05;const __rolling=!!(__big&&__big.rolling);const __db=$('digBtn');if(__db&&__db.disabled!==__rolling){__db.disabled=__rolling;__db.classList.toggle('digDisabled',__rolling);}
  window.__moveMul=(now<__stunUntil||now<__buriedUntil||now<(window.__trapUntil||0))?0:
   (__big&&__big.rolling?1-(.1+.3*Math.min(1,(__big.r-.35)/.65)):1);
  if(__buriedUntil&&now>=__buriedUntil){__buriedUntil=0;$('struggleBtn').classList.add('hidden');}
@@ -54584,18 +54724,53 @@ setInterval(()=>{const now=Date.now(),dt=.05;
     scene.remove(b.m);__big=null;}}}
 },50);
 
-/* inventory bar: 5 slots, bought shoes shown, click for name/effect */
+/* inventory bar: 5 slots, equip/unequip shoes & warm, snowball throw */
+window.__equip=(()=>{try{const e=JSON.parse(localStorage.getItem('ftb_equip')||'{}');return{speed:e.speed!==false,jump:e.jump!==false};}catch(_){return{speed:true,jump:true};}})();
+window.__selItem=null;
+window.__setEquip=(k,v)=>{window.__equip[k]=!!v;try{localStorage.setItem('ftb_equip',JSON.stringify(window.__equip));}catch(_){}};
+function __toggleEquip(kind,fromBtn){
+ window.__selItem=kind;
+ if(kind==='speed'||kind==='jump'){
+  const owned=kind==='speed'?speedShoes:jumpShoes;
+  if(!owned){toast('还没买这个道具');return;}
+  __setEquip(kind,!window.__equip[kind]);
+  toast((kind==='speed'?'👟 加速鞋':'🦘 弹跳鞋')+(window.__equip[kind]?'已装备，效果生效':'已卸下，效果失效'));
+ }else if(kind==='warm'){
+  const st=__warmState();
+  if(fromBtn&&st.worn>0){st.worn--;st.held++;__warmSave(st);toast('🔥 暖宝宝卸下1个，返还持有（持有'+st.held+'，穿'+st.worn+'）');}
+  else if(st.held>0&&st.worn<2){st.held--;st.worn++;__warmSave(st);toast('🔥 暖宝宝已装备（穿'+st.worn+'个），冻僵概率-'+(st.worn*25)+'%');}
+  else if(st.worn>0){st.worn--;st.held++;__warmSave(st);toast('🔥 暖宝宝卸下1个，返还持有（持有'+st.held+'，穿'+st.worn+'）');}
+  else{toast('🔥 没有暖宝宝了，去商店买（15金币）');return;}
+ }
+ __refreshInv();
+}
 window.__refreshInv=()=>{
  const items=[];
- if(speedShoes)items.push(['👟','加速鞋：移动速度 +10%（永久）']);
- if(jumpShoes)items.push(['🦘','弹跳鞋：跳得更高，能跳上房子（永久）']);
- if(__smallSnow>0)items.push(['⚪×'+__smallSnow,'小雪球：点我丢出去','snow']);
- const __ws=__warmState();if(__ws.held>0||__ws.worn>0)items.push(['🔥×'+__ws.held+(__ws.worn?' 穿'+__ws.worn:''),'暖宝宝：点我穿戴','warm']);
+ if(speedShoes)items.push({icon:'👟',kind:'speed',equipped:!!window.__equip.speed,label:'加速鞋'});
+ if(jumpShoes)items.push({icon:'🦘',kind:'jump',equipped:!!window.__equip.jump,label:'弹跳鞋'});
+ if(__smallSnow>0)items.push({icon:'⚪×'+__smallSnow,kind:'snow',equipped:false,label:'小雪球'});
+ const __ws=__warmState();if(__ws.held>0||__ws.worn>0)items.push({icon:'🔥×'+__ws.held+(__ws.worn?' 穿'+__ws.worn:''),kind:'warm',equipped:__ws.worn>0,label:'暖宝宝'});
+ if(!items.some(it=>it.kind===window.__selItem))window.__selItem=items.length?items[0].kind:null;
  document.querySelectorAll('.invSlot').forEach((el,i)=>{
   const it=items[i];
-  el.textContent=it?it[0]:'';el.classList.toggle('empty',!it);
-  el.onclick=()=>{if(it&&it[2]==='snow')__throwSmall();else if(it&&it[2]==='warm'){const st=__warmState();if(st.worn>=2){toast('🔥 已经穿2个暖宝宝了，冻僵概率-50%');return;}if(st.held<=0){toast('🔥 没有暖宝宝了，去商店买（15金币）');return;}st.held--;st.worn++;__warmSave(st);__refreshInv();toast('🔥 穿上暖宝宝（穿'+st.worn+'个），冻僵概率-'+(st.worn*25)+'%，持续整天');}else toast(it?it[1]:'空格子：去商店买东西放这里');};
+  el.textContent=it?it.icon:'';el.classList.toggle('empty',!it);
+  el.classList.toggle('equipped',!!(it&&it.equipped));
+  el.classList.toggle('selected',!!(it&&it.kind===window.__selItem));
+  el.title=it?(it.label+(it.kind==='snow'?'：点我丢出去':(it.equipped?'：已装备，点我卸下':'：点我装备'))):'空格子';
+  el.onclick=()=>{
+   if(!it){toast('空格子：去商店买东西放这里');return;}
+   window.__selItem=it.kind;
+   if(it.kind==='snow'){__refreshInv();__throwSmall();}
+   else __toggleEquip(it.kind,false);
+  };
  });
+ const eb=$('equipBtn');
+ if(eb){
+  const sel=items.find(it=>it.kind===window.__selItem);
+  if(!sel||sel.kind==='snow'){eb.disabled=true;eb.textContent='装备';}
+  else{eb.disabled=false;eb.textContent=(sel.equipped?'卸下':'装备')+sel.icon.replace(/×.*/,'');}
+  eb.onclick=()=>{if(window.__selItem&&window.__selItem!=='snow')__toggleEquip(window.__selItem,true);};
+ }
 };
 __refreshInv();__applyWorldUI();
 
