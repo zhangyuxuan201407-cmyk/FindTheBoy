@@ -53237,6 +53237,9 @@ for(let i=0;i<130;i++){const x=(Math.random()-.5)*90,z=(Math.random()-.5)*90;
  sph(x,.22,z,.11,M(c),scene,1,.75,1);cyl(x,.1,z,.025,.025,.2,leafM,scene,5);}
 for(let i=0;i<90;i++){const x=(Math.random()-.5)*95,z=(Math.random()-.5)*95;
  cone(x,.28,z,.16,.55,Math.random()<.5?leafM:leaf2M);}
+const houseBoxes=[ // x,z,rotation,scale: every house + barn is solid
+ [0,-11,0,1.12],[-17,-8,.28,1],[17,-9,-.24,1.02],[-17,14,-.2,.95],
+ [17,14,.22,.98],[-27,-20,.5,.9],[27,-21,-.45,.92],[-11,-15,.18,1.02],[11,-11,0,1]];
 window.__trees=[];window.__pumpkins=[];
 function tree(x,z,s=1,pine=false){
  /* never overlap buildings: skip trees inside any house footprint */
@@ -54162,9 +54165,6 @@ joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyId){e.preventDefaul
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
 
 /* ---------- movement / camera ---------- */
-const houseBoxes=[ // x,z,rotation,scale: every house + barn is solid
- [0,-11,0,1.12],[-17,-8,.28,1],[17,-9,-.24,1.02],[-17,14,-.2,.95],
- [17,14,.22,.98],[-27,-20,.5,.9],[27,-21,-.45,.92],[-11,-15,.18,1.02],[11,-11,0,1]];
 const roundObstacles=[[-16.5,-16,1.4],[12,-16,1.65]]; // silo/windmill (pond removed)
 function collideHouses(pos,jumpOver=false,pad=0){
  const pr=.55+pad;
