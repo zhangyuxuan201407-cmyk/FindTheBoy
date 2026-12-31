@@ -73,6 +73,21 @@
     <input id="search" placeholder="搜 UID / 设备" style="flex:1;min-width:140px">
   </div>
   <div id="playerList"></div>
+  <h2>🎁 兑换码管理</h2>
+  <div class="card">
+    <div class="kv">新建或修改兑换码。总次数上限填 0 = 不限；每人次数 = 同一个玩家最多能兑换几次。</div>
+    <input id="rcCode" placeholder="兑换码（字母/数字）" autocapitalize="characters" style="margin-top:8px">
+    <div class="row" style="margin-top:8px">
+      <input id="rcCoins" type="number" inputmode="numeric" placeholder="金币数" style="flex:1;min-width:90px">
+      <input id="rcTotal" type="number" inputmode="numeric" placeholder="总次数上限（0不限）" style="flex:1;min-width:120px">
+      <input id="rcPer" type="number" inputmode="numeric" placeholder="每人次数" style="flex:1;min-width:90px">
+    </div>
+    <div class="btns">
+      <button class="primary" id="rcSave" style="flex:1">新建兑换码</button>
+      <button id="rcCancelEdit" class="hidden">取消修改</button>
+    </div>
+  </div>
+  <div id="redeemList"><div class="sub">兑换码加载中…</div></div>
   <h2 id="accountsTitle">账号（0）</h2>
   <div id="accountList"></div>
 </div>
@@ -95,7 +110,7 @@ const API_BASES = location.hostname.includes('appassets') || location.hostname.i
 let API = API_BASES[0];
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('adminToken') || '';
-let players = [], accounts = [], onlineIds = [];
+let players = [], accounts = [], onlineIds = [], redeemCodes = [], rcEditing = null, rcJson = '';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(msg, ok){
@@ -182,6 +197,72 @@ function render(){
     + '<div class="kv">玩家 UID ' + a.player_id + ' · 注册于 ' + fmtTime(a.created_at) + '</div></div>'
   ).join('') : '<div class="sub">暂无账号。</div>';
 }
+
+function renderRedeem(){
+  const el = $('redeemList');
+  if(!redeemCodes.length){ el.innerHTML = '<div class="sub">暂无兑换码，在上面新建。</div>'; return; }
+  el.innerHTML = redeemCodes.map(c => {
+    const total = c.total_limit ? ('已用 ' + c.used + ' / ' + c.total_limit + ' 次（剩 ' + c.remaining + '）')
+      : ('已用 ' + c.used + ' 次（总次数不限）');
+    const users = (c.users || []).length
+      ? c.users.map(u => 'UID ' + u.player_id + '×' + u.count).join('、') : '还没人兑换';
+    return '<div class="card"><span class="uid" style="font-size:17px">' + esc(c.code) + '</span>'
+      + '<span class="tag">' + c.coins + ' 金币</span>'
+      + '<div class="kv">' + total + ' · 每人最多 ' + c.per_user_limit + ' 次</div>'
+      + '<div class="kv">已兑换：' + esc(users) + '</div>'
+      + '<div class="btns"><button onclick="rcEdit(\'' + esc(c.code) + '\')">修改</button>'
+      + '<button class="danger" onclick="rcDelete(\'' + esc(c.code) + '\')">删除</button></div></div>';
+  }).join('');
+}
+function rcEdit(code){
+  const c = redeemCodes.find(x => x.code === code); if(!c) return;
+  rcEditing = code;
+  $('rcCode').value = c.code; $('rcCoins').value = c.coins;
+  $('rcTotal').value = c.total_limit; $('rcPer').value = c.per_user_limit;
+  $('rcSave').textContent = '保存修改（' + code + '）';
+  $('rcCancelEdit').classList.remove('hidden');
+  $('rcCode').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function rcResetForm(){
+  rcEditing = null;
+  $('rcCode').value = ''; $('rcCoins').value = ''; $('rcTotal').value = ''; $('rcPer').value = '';
+  $('rcSave').textContent = '新建兑换码';
+  $('rcCancelEdit').classList.add('hidden');
+}
+$('rcCancelEdit').onclick = rcResetForm;
+$('rcSave').onclick = async () => {
+  const code = $('rcCode').value.trim().toUpperCase();
+  const coins = Number($('rcCoins').value), total = Number($('rcTotal').value || 0),
+        per = Number($('rcPer').value || 1);
+  if(!/^[A-Z0-9_-]{1,32}$/.test(code)) return toast('兑换码只能是字母、数字、-或_', false);
+  if(!Number.isInteger(coins) || coins < 1) return toast('金币数填正整数', false);
+  if(!Number.isInteger(total) || total < 0) return toast('总次数上限填0或正整数（0=不限）', false);
+  if(!Number.isInteger(per) || per < 1) return toast('每人次数填正整数', false);
+  $('rcSave').disabled = true;
+  try{
+    if(rcEditing){
+      await api('/api/admin/redeem-codes/update', {method:'POST',
+        body:{code:rcEditing, newCode:code, coins:coins, totalLimit:total, perUserLimit:per}});
+      toast('兑换码 ' + code + ' 已保存', true);
+    }else{
+      await api('/api/admin/redeem-codes/create', {method:'POST',
+        body:{code:code, coins:coins, totalLimit:total, perUserLimit:per}});
+      toast('兑换码 ' + code + ' 已新建', true);
+    }
+    rcResetForm(); rcJson = ''; refresh();
+  }catch(e){ toast(e.message, false); }
+  $('rcSave').disabled = false;
+};
+function rcDelete(code){
+  showModal('删除兑换码', '确定删除兑换码 ' + code + ' 吗？删了就不能再兑换；已兑换记录保留，重新建同名码时以前兑换过的人仍算已用。',
+    null, '删除', async () => {
+      await api('/api/admin/redeem-codes/delete', {method:'POST', body:{code:code}});
+      if(rcEditing === code) rcResetForm();
+      rcJson = '';
+      toast('兑换码 ' + code + ' 已删除', true);
+      refresh();
+    });
+}
 let refreshing = false, failCount = 0;
 async function refresh(){
   if(refreshing) return true;
@@ -197,6 +278,11 @@ async function refresh(){
     $('connText').textContent = '重连中…（第 ' + (failCount + 1) + ' 次）'; }
   try{
     const j = await api('/api/admin/overview');
+    try{
+      const rj = await api('/api/admin/redeem-codes');
+      const js = JSON.stringify(rj.codes || []);
+      if(js !== rcJson){ rcJson = js; redeemCodes = rj.codes || []; renderRedeem(); }
+    }catch(e){ /* keep last redeem list */ }
     players = j.players || []; accounts = j.accounts || []; onlineIds = j.online || [];
     $('pairBox').classList.add('hidden');
     $('mainBox').classList.remove('hidden');
