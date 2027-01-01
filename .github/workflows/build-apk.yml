@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'FindTheBoy_Android_Project-v108.zip'
+      - 'FindTheBoy_Android_Project-v109.zip'
       - 'FindTheBoy_Android_Project.zip'
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
 
       - name: Unzip game project
         run: |
-          if [ -f FindTheBoy_Android_Project-v108.zip ]; then unzip -q FindTheBoy_Android_Project-v108.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
+          if [ -f FindTheBoy_Android_Project-v109.zip ]; then unzip -q FindTheBoy_Android_Project-v109.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
           cd project/FindTheBoyAndroid
           echo "PROJECT_DIR=$PWD" >> $GITHUB_ENV
 
@@ -47,11 +47,11 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add FindTheBoy.apk
-          git commit -m "Auto-build APK v10.8" || echo "no change"
+          git commit -m "Auto-build APK v10.9" || echo "no change"
           git push
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FindTheBoy-v10.8
+          name: FindTheBoy-v10.9
           path: FindTheBoy.apk
