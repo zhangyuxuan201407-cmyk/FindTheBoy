@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'FindTheBoy_Android_Project-v107.zip'
+      - 'FindTheBoy_Android_Project-v108.zip'
       - 'FindTheBoy_Android_Project.zip'
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
 
       - name: Unzip game project
         run: |
-          if [ -f FindTheBoy_Android_Project-v107.zip ]; then unzip -q FindTheBoy_Android_Project-v107.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
+          if [ -f FindTheBoy_Android_Project-v108.zip ]; then unzip -q FindTheBoy_Android_Project-v108.zip -d project; else unzip -q FindTheBoy_Android_Project.zip -d project; fi
           cd project/FindTheBoyAndroid
           echo "PROJECT_DIR=$PWD" >> $GITHUB_ENV
 
@@ -35,18 +35,23 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
-      - name: Commit APK to repo root
+      - name: Publish APK to repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp project/FindTheBoyAndroid/app/build/outputs/apk/debug/app-debug.apk FindTheBoy.apk
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f FindTheBoy_Android_Project-v107.zip ]; then git mv -f FindTheBoy_Android_Project-v107.zip FindTheBoy_Android_Project.zip; fi
-          git add FindTheBoy.apk FindTheBoy_Android_Project.zip
-          git diff --cached --quiet || git commit -m "[skip ci] v10.7 APK"
-          git push origin HEAD:main
+          cd "$PROJECT_DIR"
+          APK=$(find . -name '*.apk' | head -1)
+          echo "APK: $APK"
+          cp "$APK" $GITHUB_WORKSPACE/FindTheBoy.apk
+          cd $GITHUB_WORKSPACE
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add FindTheBoy.apk
+          git commit -m "Auto-build APK v10.8" || echo "no change"
+          git push
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FindTheBoy-APK
-          path: project/FindTheBoyAndroid/app/build/outputs/apk/debug/app-debug.apk
+          name: FindTheBoy-v10.8
+          path: FindTheBoy.apk
